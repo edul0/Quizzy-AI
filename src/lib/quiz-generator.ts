@@ -114,7 +114,7 @@ function shuffle<T>(arr: T[], seed: number): T[] {
   for (let i = a.length - 1; i > 0; i--) {
     s = (s * 9301 + 49297) % 233280;
     const j = Math.floor((s / 233280) * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+    [a[i], a[j]] = [a[j]!, a[i]!];
   }
   return a;
 }
@@ -135,7 +135,7 @@ export function buildDemoMaterial(topic: string, level: Level, count: number): S
   const pool = entry ? entry.facts : genericFacts(t);
   const sorted = [...pool].sort((a, b) => Math.abs(a.level - lvl) - Math.abs(b.level - lvl));
   const picked = shuffle(sorted.slice(0, Math.max(count, Math.min(pool.length, count + 2))), seed).slice(0, count);
-  while (picked.length < count) picked.push(genericFacts(t)[picked.length % 10]);
+  while (picked.length < count) picked.push(genericFacts(t)[picked.length % 10]!);
 
   const questions: Question[] = picked.map((f, i) => {
     const options = shuffle([f.a, ...f.wrong], seed + i * 7);

@@ -23,7 +23,7 @@ export function QuizView({ material, onRestartTopic }: { material: StudyMaterial
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const total = material.questions.length;
-  const q = material.questions[idx];
+  const q = material.questions[idx]!;
 
   const choose = (i: number) => {
     if (selected !== null) return;
